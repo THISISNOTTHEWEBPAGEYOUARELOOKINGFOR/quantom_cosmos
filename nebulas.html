@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}Nebulas - Quantum Cosmos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>🌌 Nebulas</h1>
+    <p>Vast clouds of gas and dust where stars are born and die.</p>
+</section>
+
+<section class="content-section">
+    <h2>What is a Nebula?</h2>
+    <p>A nebula is a vast cloud of gas and dust in space, often spanning light-years across. The word "nebula" comes from the Latin word for "cloud." Nebulas are the birthplaces of stars and planets, where gravity causes the gas and dust to collapse and form new stellar objects. They are also created by the death of stars, when their outer layers are ejected into space. Nebulas are composed primarily of hydrogen and helium, with traces of heavier elements and complex organic molecules.</p>
+</section>
+
+<section class="content-section">
+    <h2>Types of Nebulas</h2>
+    <p><strong>Emission Nebulas:</strong> These nebulas emit light due to ionization by nearby hot stars. The ultraviolet radiation from young, massive stars ionizes the hydrogen gas, causing it to glow in characteristic red, blue, and green colors.</p>
+    <p><strong>Reflection Nebulas:</strong> These nebulas shine by reflecting light from nearby stars. They appear blue because dust particles scatter blue light more effectively than red light (similar to why Earth's sky is blue).</p>
+    <p><strong>Dark Nebulas:</strong> These are clouds of dust so dense that they block light from stars behind them, appearing as dark patches against brighter backgrounds.</p>
+    <p><strong>Planetary Nebulas:</strong> These are shells of glowing gas ejected by dying stars like white dwarfs. Despite their name, they have nothing to do with planets.</p>
+    <p><strong>Supernova Remnants:</strong> These are the expanding shells of gas ejected during supernova explosions, often containing exotic elements created during the explosion.</p>
+</section>
+
+<section class="content-section">
+    <h2>Explore Famous Nebulas</h2>
+    <p>Below are 10 of the most famous and scientifically important nebulas in the universe. Click on any nebula to learn about its unique characteristics, composition, and significance.</p>
+    
+    <div class="options-grid">
+        <div class="option-card" onclick="toggleOption('orion')" style="--hover-image: url('{{ url_for('static', filename='img/orion.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/orion.png') }}" alt="Orion Nebula Image">
+            </div>
+            <h3>🔴 Orion Nebula</h3>
+            <p>The closest star-forming region</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('crab')" style="--hover-image: url('{{ url_for('static', filename='img/crab.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/crab.png') }}" alt="Crab Nebula Image">
+            </div>
+            <h3>💫 Crab Nebula</h3>
+            <p>Supernova remnant from 1054 CE</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('pillars')" style="--hover-image: url('{{ url_for('static', filename='img/pillars.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/pillars.png') }}" alt="Pillars of Creation Image">
+            </div>
+            <h3>🏛️ Pillars of Creation</h3>
+            <p>Iconic star-forming columns</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('horsehead')" style="--hover-image: url('{{ url_for('static', filename='img/horsehead.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/horsehead.png') }}" alt="Horsehead Nebula Image">
+            </div>
+            <h3>🐴 Horsehead Nebula</h3>
+            <p>Dark nebula with distinctive shape</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('ring')" style="--hover-image: url('{{ url_for('static', filename='img/ring.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/ring.png') }}" alt="Ring Nebula Image">
+            </div>
+            <h3>💍 Ring Nebula</h3>
+            <p>Planetary nebula in Lyra</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('helix')" style="--hover-image: url('{{ url_for('static', filename='img/helix.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/helix.png') }}" alt="Helix Nebula Image">
+            </div>
+            <h3>🌀 Helix Nebula</h3>
+            <p>Largest planetary nebula</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('eagle')" style="--hover-image: url('{{ url_for('static', filename='img/eagle.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/eagle.png') }}" alt="Eagle Nebula Image">
+            </div>
+            <h3>🦅 Eagle Nebula</h3>
+            <p>Home to the Pillars of Creation</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('lagoon')" style="--hover-image: url('{{ url_for('static', filename='img/lagoon.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/lagoon.png') }}" alt="Lagoon Nebula Image">
+            </div>
+            <h3>🏞️ Lagoon Nebula</h3>
+            <p>Emission nebula with dark dust lanes</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('trifid')" style="--hover-image: url('{{ url_for('static', filename='img/trifid.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/trifid.png') }}" alt="Trifid Nebula Image">
+            </div>
+            <h3>🎨 Trifid Nebula</h3>
+            <p>Three-lobed emission nebula</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('veil')" style="--hover-image: url('{{ url_for('static', filename='img/veil.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/veil.png') }}" alt="Veil Nebula Image">
+            </div>
+            <h3>👻 Veil Nebula</h3>
+            <p>Supernova remnant in Cygnus</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="orion" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/orion.png') }}" alt="Orion Nebula Image" class="detail-image">
+    </div>
+    <h2>Orion Nebula (M42)</h2>
+    <h3>Overview and Location</h3>
+    <p>The Orion Nebula is one of the brightest and most studied emission nebulas in the night sky. Located approximately 1,344 light-years away in the constellation Orion, it is the closest star-forming region to Earth. It is visible to the naked eye as a fuzzy patch below the belt of Orion and has been observed since ancient times, though its true nature as a nebula was not understood until the invention of the telescope.</p>
+    
+    <h3>Star Formation</h3>
+    <p>The Orion Nebula is a stellar nursery containing hundreds of young stars at various stages of formation. The most famous stellar objects in the nebula are the Trapezium stars—four massive O-type stars whose intense ultraviolet radiation ionizes the surrounding hydrogen gas, causing it to glow. The nebula contains protostars (stars still in the process of formation) and brown dwarfs, making it an ideal laboratory for studying how stars form.</p>
+    
+    <h3>Composition and Structure</h3>
+    <p>The nebula is composed primarily of ionized hydrogen (H II region), with traces of helium, carbon, nitrogen, and oxygen. It contains complex organic molecules, including formaldehyde, methanol, and even amino acids. The nebula has a complex structure with multiple layers and filaments, revealed by observations at different wavelengths from infrared to X-ray.</p>
+    
+    <h3>Scientific Importance</h3>
+    <p>The Orion Nebula has been extensively studied by telescopes including the Hubble Space Telescope and the James Webb Space Telescope. These observations have revolutionized our understanding of star and planet formation. The nebula is also home to protoplanetary disks—disks of gas and dust around young stars that are forming planetary systems.</p>
+</section>
+
+
+<section id="crab" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/crab.png') }}" alt="Crab Nebula Image" class="detail-image">
+    </div>
+    <h2>Crab Nebula (M1)</h2>
+    <h3>Supernova Remnant</h3>
+    <p>The Crab Nebula is the remnant of a supernova explosion observed by Chinese astronomers on July 4, 1054 CE. The explosion was so bright that it was visible in daylight for several weeks and remained visible to the naked eye for nearly two years. Located about 6,500 light-years away in the constellation Taurus, the Crab Nebula is one of the most studied supernova remnants.</p>
+    
+    <h3>The Crab Pulsar</h3>
+    <p>At the heart of the Crab Nebula lies the Crab Pulsar, a rapidly rotating neutron star with a rotation period of about 33 milliseconds. The pulsar was discovered in 1968 and was one of the first pulsars ever identified. It is powered by the rotational energy of the neutron star, which gradually slows down as it radiates energy into space.</p>
+    
+    <h3>Composition and Expansion</h3>
+    <p>The nebula is composed of material ejected during the supernova explosion, expanding at velocities of about 1,500 kilometers per second. The nebula contains filaments of heavy elements created during the explosion, including iron, nickel, cobalt, and silicon. These elements will eventually become part of new stars and planets.</p>
+    
+    <h3>Multi-Wavelength Observations</h3>
+    <p>The Crab Nebula is one of the brightest sources of X-rays, gamma rays, and radio waves in the sky. Observations across the electromagnetic spectrum have revealed the complex structure of the nebula and the behavior of the pulsar. The nebula is a crucial laboratory for studying the physics of supernova explosions and neutron stars.</p>
+</section>
+
+
+<section id="pillars" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/pillars.png') }}" alt="Pillars of Creation Image" class="detail-image">
+    </div>
+    <h2>Pillars of Creation</h2>
+    <h3>Discovery and Iconic Status</h3>
+    <p>The Pillars of Creation are three giant columns of cold gas and dust located in the Eagle Nebula, about 7,000 light-years away. They were made famous by the iconic Hubble Space Telescope image taken in 1995, which became one of the most recognizable astronomical images of all time. The pillars are named for their resemblance to towering columns or pillars.</p>
+    
+    <h3>Star Formation</h3>
+    <p>The Pillars of Creation are regions of active star formation. Young stars are being born within and around the pillars, illuminated by the intense ultraviolet radiation from nearby massive stars. The pillars themselves are being eroded by this radiation, slowly evaporating over millions of years. Despite their apparent permanence in photographs, the pillars are actually transient structures that will eventually be completely dispersed.</p>
+    
+    <h3>Composition and Structure</h3>
+    <p>The pillars are composed of cold molecular hydrogen and dust, with traces of heavier elements. They are extremely dense and opaque, blocking visible light from stars behind them. However, infrared observations can penetrate the dust, revealing the protostars hidden within. The pillars have a complex internal structure with multiple layers and clumps.</p>
+    
+    <h3>Recent Observations</h3>
+    <p>The James Webb Space Telescope has provided unprecedented views of the Pillars of Creation, revealing details invisible to previous telescopes. These observations have shown the intricate details of star formation and the presence of numerous young stellar objects within the pillars.</p>
+</section>
+
+
+<section id="horsehead" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/horsehead.png') }}" alt="Horsehead Nebula Image" class="detail-image">
+    </div>
+    <h2>Horsehead Nebula</h2>
+    <h3>Distinctive Dark Nebula</h3>
+    <p>The Horsehead Nebula is a dark nebula located in the constellation Orion, about 1,375 light-years away. It is famous for its distinctive shape, resembling a horse's head when viewed against the bright emission nebula IC 434. The Horsehead is one of the most photographed nebulas, despite being difficult to observe visually from Earth due to its low surface brightness.</p>
+    
+    <h3>Composition and Properties</h3>
+    <p>The Horsehead is a cold, dense cloud of gas and dust that blocks light from the bright nebula behind it. It is composed primarily of molecular hydrogen, with traces of dust and heavier elements. The nebula is a region of active star formation, with numerous protostars embedded within it, revealed by infrared observations.</p>
+    
+    <h3>Erosion and Evolution</h3>
+    <p>The Horsehead is being gradually eroded by the intense ultraviolet radiation from nearby hot stars. Over millions of years, the nebula will be completely dispersed, and the stars forming within it will emerge into view. The erosion process creates the distinctive shape we observe today.</p>
+    
+    <h3>Observational Challenges</h3>
+    <p>The Horsehead is challenging to observe because it is a dark nebula against a bright background. Ground-based observations require specialized filters and long exposures. Space telescopes like Hubble and JWST have provided much clearer images, revealing the detailed structure of the nebula.</p>
+</section>
+
+
+<section id="ring" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/ring.png') }}" alt="Ring Nebula Image" class="detail-image">
+    </div>
+    <h2>Ring Nebula (M57)</h2>
+    <h3>Planetary Nebula</h3>
+    <p>The Ring Nebula is one of the most famous planetary nebulas, located in the constellation Lyra about 2,600 light-years away. It appears as a perfect ring or torus when viewed through a telescope, making it one of the most visually striking nebulas. The nebula was formed by the ejection of material from a dying star similar to our Sun.</p>
+    
+    <h3>Central White Dwarf</h3>
+    <p>At the center of the Ring Nebula lies a white dwarf—the exposed core of the star that ejected the nebula. This white dwarf is gradually cooling and fading, and will eventually become a black dwarf after trillions of years. The white dwarf is too faint to see in most observations, but its presence is inferred from the structure and dynamics of the nebula.</p>
+    
+    <h3>Three-Dimensional Structure</h3>
+    <p>Despite its appearance as a ring, the Ring Nebula is actually a three-dimensional structure—a torus or doughnut shape. We view it nearly edge-on, which gives it its characteristic ring appearance. Observations from different angles and wavelengths have revealed the complex three-dimensional structure of the nebula.</p>
+    
+    <h3>Chemical Composition</h3>
+    <p>The Ring Nebula contains hydrogen, helium, carbon, nitrogen, oxygen, and traces of heavier elements. These elements were created in the core of the progenitor star and are now being dispersed into space, where they will eventually become part of new stars and planets.</p>
+</section>
+
+
+<section id="helix" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/helix.png') }}" alt="Helix Nebula Image" class="detail-image">
+    </div>
+    <h2>Helix Nebula (NGC 7293)</h2>
+    <h3>The Largest Planetary Nebula</h3>
+    <p>The Helix Nebula is the largest planetary nebula known, located about 700 light-years away in the constellation Aquarius. It appears as a large, faint ring in the sky, covering an area about half the size of the full Moon. Despite its large size, it is quite faint and requires a telescope to observe.</p>
+    
+    <h3>Structure and Composition</h3>
+    <p>The Helix Nebula has a complex structure with multiple shells and filaments. The main ring is composed of ionized hydrogen and helium, with traces of heavier elements. The nebula also contains numerous knots and condensations, which may be planets or planetary remnants being evaporated by the radiation from the central white dwarf.</p>
+    
+    <h3>Protoplanetary Disks</h3>
+    <p>Recent observations have revealed the presence of what may be protoplanetary disks or planetary remnants within the Helix Nebula. These objects are being rapidly evaporated by the intense ultraviolet radiation from the central white dwarf, creating the distinctive knots observed in the nebula.</p>
+    
+    <h3>Age and Evolution</h3>
+    <p>The Helix Nebula is relatively young, having been ejected only about 10,000 years ago. It is still expanding and evolving, and will eventually disperse completely into the interstellar medium over tens of thousands of years.</p>
+</section>
+
+
+<section id="eagle" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/eagle.png') }}" alt="Eagle Nebula Image" class="detail-image">
+    </div>
+    <h2>Eagle Nebula (M16)</h2>
+    <h3>Star-Forming Region</h3>
+    <p>The Eagle Nebula is a giant emission nebula located about 7,000 light-years away in the constellation Serpens. It is famous for containing the Pillars of Creation, three giant columns of gas and dust where stars are actively forming. The nebula is powered by a cluster of young, massive stars whose intense ultraviolet radiation ionizes the surrounding gas.</p>
+    
+    <h3>Stellar Cluster</h3>
+    <p>The Eagle Nebula contains a young open cluster of stars, with ages ranging from a few million to about 10 million years. The most massive stars in the cluster have already exploded as supernovae, while the least massive stars are still in the early stages of their lives. This diversity of stellar ages makes the Eagle Nebula an excellent laboratory for studying stellar evolution.</p>
+    
+    <h3>Pillars and Star Formation</h3>
+    <p>The Pillars of Creation within the Eagle Nebula are regions of particularly active star formation. The pillars are being carved out by the intense radiation and winds from nearby hot stars, creating the distinctive columnar structures. Despite their apparent permanence, the pillars are being eroded and will eventually be completely dispersed.</p>
+    
+    <h3>Infrared and X-ray Observations</h3>
+    <p>Infrared observations reveal the protostars hidden within the pillars, while X-ray observations show the hot gas and stellar winds in the nebula. These multi-wavelength observations have provided a comprehensive picture of the star formation process in the Eagle Nebula.</p>
+</section>
+
+
+<section id="lagoon" class="detail-section" style="display: none;">
+     <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/lagoon.png') }}" alt="lagoon Nebula Image" class="detail-image">
+    </div>
+    <h2>Lagoon Nebula (Messier 8)</h2>
+    <h3>Emission Nebula with Dark Dust Lanes</h3>
+    <p>The Lagoon Nebula is a giant emission nebula located about 4,000-6,000 light-years away in the constellation Sagittarius. It is named for the dark dust lane that runs through its center, resembling a lagoon. The nebula is a region of active star formation, illuminated by a cluster of young, hot stars.</p>
+    
+    <h3>Structure and Composition</h3>
+    <p>The Lagoon Nebula has a complex structure with multiple emission regions separated by dark dust lanes. The nebula is composed primarily of ionized hydrogen, with traces of helium and heavier elements. The dark dust lanes are composed of cold molecular gas and dust that block the light from the bright emission regions behind them.</p>
+    
+    <h3>Star Formation</h3>
+    <p>The Lagoon Nebula is actively forming stars, with numerous young stellar objects embedded within it. The nebula contains protostars at various stages of formation, from very young objects still surrounded by thick dust cocoons to more evolved stars that have cleared their immediate surroundings.</p>
+    
+    <h3>Observational Significance</h3>
+    <p>The Lagoon Nebula is bright enough to be seen with binoculars and is a popular target for amateur astronomers. Professional observations at infrared and radio wavelengths have revealed the detailed structure of the nebula and the properties of the young stars forming within it.</p>
+</section>
+
+
+<section id="trifid" class="detail-section" style="display: none;">
+     <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/trifid.png') }}" alt="trifid Nebula Image" class="detail-image">
+    </div>
+    <h2>Trifid Nebula (Messier 20)</h2>
+    <h3>Three-Lobed Structure</h3>
+    <p>The Trifid Nebula is an emission nebula located about 6,000 light-years away in the constellation Sagittarius. It is named for its distinctive three-lobed structure, created by dark dust lanes that divide the nebula into three separate emission regions. The nebula is illuminated by a young, hot star at its center.</p>
+    
+    <h3>Emission and Reflection Components</h3>
+    <p>The Trifid Nebula contains both emission and reflection components. The red regions are emission nebulas ionized by the central star, while the blue regions are reflection nebulas scattering light from nearby stars. This combination of emission and reflection creates the distinctive appearance of the nebula.</p>
+    
+    <h3>Dust Lanes and Star Formation</h3>
+    <p>The dark dust lanes that divide the nebula are regions of cold, dense gas where stars are actively forming. Infrared observations have revealed numerous protostars embedded within these dust lanes. The dust lanes are also being eroded by the intense radiation from the central star, gradually dispersing the material.</p>
+    
+    <h3>Color and Composition</h3>
+    <p>The Trifid Nebula is famous for its striking colors in photographs—red from ionized hydrogen, blue from reflected starlight, and dark dust lanes. The nebula contains hydrogen, helium, carbon, nitrogen, oxygen, and traces of heavier elements created in the cores of massive stars.</p>
+</section>
+
+
+<section id="veil" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/veil.png') }}" alt="Veil Nebula Image" class="detail-image">
+    </div>
+    <h2>Veil Nebula</h2>
+    <h3>Supernova Remnant</h3>
+    <p>The Veil Nebula is a supernova remnant located about 2,400 light-years away in the constellation Cygnus. It is the remnant of a massive star that exploded as a supernova approximately 8,000 years ago. The nebula consists of several separate filaments, including the Eastern Veil, Western Veil, and Pickering's Triangle, spread over a large area of the sky.</p>
+    
+    <h3>Expansion and Dynamics</h3>
+    <p>The Veil Nebula is still expanding at velocities of about 500 kilometers per second, and will continue to expand and fade over hundreds of thousands of years. The expansion is slowing as the material collides with the surrounding interstellar medium, creating shock waves that heat the gas and cause it to glow.</p>
+    
+    <h3>Filamentary Structure</h3>
+    <p>The distinctive filamentary structure of the Veil Nebula is created by the interaction of the expanding supernova material with the surrounding interstellar medium. The filaments are regions of particularly dense gas that have been compressed by the expanding shock wave. These filaments are visible in optical light and are even more prominent in X-ray observations.</p>
+    
+    <h3>Scientific Importance</h3>
+    <p>The Veil Nebula is one of the best-studied supernova remnants, providing insights into the physics of supernova explosions and the interaction of expanding material with the interstellar medium. The nebula is also a source of cosmic rays and contributes to the enrichment of the interstellar medium with heavy elements.</p>
+</section>
+
+<section class="content-section">
+    <h2>Nebulas and the Cycle of Star Formation</h2>
+    <p>Nebulas play a crucial role in the cosmic cycle of star formation and death. Stars form from the collapse of molecular clouds, live out their lives fusing hydrogen and heavier elements, and eventually die, ejecting material back into space. This material becomes part of new nebulas, which eventually form new stars and planets. This cosmic recycling process has been ongoing since the formation of the first stars in the early universe.</p>
+</section>
+
+<script>
+function toggleOption(id) {
+    const sections = document.querySelectorAll('.detail-section');
+    sections.forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    const selected = document.getElementById(id);
+    if (selected) {
+        selected.style.display = 'block';
+        selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+</script>
+
+<style>
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr; /* عمود واحد على الهواتف */
+        gap: 15px;
+    }
+}
+
+.option-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(30, 144, 255, 0.2));
+    border: 2px solid var(--cosmic-purple);
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.option-card:hover {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(30, 144, 255, 0.4));
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+}
+
+.option-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(75, 0, 130, 0.5); 
+    backdrop-filter: blur(5px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(100%); 
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 5; 
+}
+
+.option-card:hover .option-card-image {
+    opacity: 1;
+    transform: translateY(0); 
+}
+
+.option-card-image img {
+    width: 100px; 
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--star-light);
+    box-shadow: 0 0 15px var(--nebula-pink);
+}
+
+.option-card h3, .option-card p {
+    position: relative;
+    z-index: 10; 
+}
+
+.option-card h3 {
+    color: var(--nebula-blue);
+    margin-bottom: 10px;
+}
+
+.detail-section {
+    background-color: var(--dark-blue);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border-left: 5px solid var(--nebula-pink);
+}
+
+.detail-section h2 {
+    color: var(--nebula-pink);
+    margin-bottom: 20px;
+}
+
+.detail-section h3 {
+    color: var(--nebula-blue);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+</style>
+
+{% endblock %}

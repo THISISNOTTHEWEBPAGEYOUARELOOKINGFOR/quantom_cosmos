@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - Quantum Cosmos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>📸 Cosmic Gallery</h1>
+    <p>A journey through the masterpieces of the universe.</p>
+</section>
+
+<section class="gallery-grid">
+    <div class="gallery-item" onclick="toggleGalleryItem('apollo11-detail')">
+        <img src="{{ url_for('static', filename='img/apollo11.png') }}" alt="Apollo 11">
+        <p>Apollo 11</p>
+    </div>
+
+    <div class="gallery-item" onclick="toggleGalleryItem('james-detail')">
+        <img src="{{ url_for('static', filename='img/james.png') }}" alt="James Webb Space Telescope">
+        <p>James Webb Space Telescope</p>
+    </div>
+
+    <div class="gallery-item" onclick="toggleGalleryItem('voyager-detail')">
+        <img src="{{ url_for('static', filename='img/golden.png') }}" alt="Voyager Golden Record">
+        <p>Voyager Golden Record</p>
+    </div>
+
+    <div class="gallery-item" onclick="toggleGalleryItem('cmb-detail')">
+        <img src="{{ url_for('static', filename='img/microwave.png') }}" alt="Cosmic microwave background">
+        <p>Cosmic Microwave Background</p>
+    </div>
+
+    <div class="gallery-item" onclick="toggleGalleryItem('sputnik-detail')">
+        <img src="{{ url_for('static', filename='img/sputnik.png') }}" alt="Sputnik 1">
+        <p>Sputnik 1</p>
+    </div>
+</section>
+
+
+<section id="apollo11-detail" class="gallery-detail-section">
+    <div class="detail-container">
+        <button class="close-btn" onclick="closeGalleryItem('apollo11-detail')">✕</button>
+        <h2>Apollo 11: Humanity's First Lunar Landing</h2>
+        
+        <div class="video-placeholder-container">
+            <iframe 
+                width="100%" 
+                height="400" 
+                src="https://youtu.be/AUh3P3ivNbE?si=zqQRNqZ7Nn72C3YB" 
+                title="Apollo 11" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="detail-content">
+            <h3>Historical Significance</h3>
+            <p>
+                The Apollo 11 mission, launched on July 16, 1969, represents one of humanity's greatest achievements in space exploration. 
+                On July 20, 1969, astronauts Neil Armstrong and Buzz Aldrin became the first humans to set foot on the Moon, while Michael 
+                Collins orbited above in the Command Module. This monumental achievement fulfilled President John F. Kennedy's goal of landing 
+                humans on the Moon before the end of the 1960s.
+            </p>
+
+            <h3>Scientific Achievements</h3>
+            <p>
+                Apollo 11 brought back 21.5 kilograms (47.5 pounds) of lunar samples, including 50 rocks and soil samples that revolutionized 
+                our understanding of the Moon's composition and history. Key scientific findings include:
+            </p>
+            <ul>
+                <li><strong>Lunar Age Determination:</strong> Analysis of the samples revealed that the Moon formed approximately 4.5 billion years ago, 
+                    around the same time as the Earth and the rest of the solar system.</li>
+                <li><strong>Magmatic Activity:</strong> The samples demonstrated that the Moon was magmatically active for at least 800 million years 
+                    after its formation, contradicting earlier theories that the Moon was always geologically dead.</li>
+                <li><strong>Composition Analysis:</strong> The basaltic rocks collected from the Sea of Tranquility revealed that the Moon's interior 
+                    contained iron and magnesium-rich minerals similar to Earth's mantle.</li>
+                <li><strong>Absence of Water:</strong> Initial analysis suggested the Moon was completely dry, though later missions would discover 
+                    evidence of water ice in permanently shadowed craters.</li>
+            </ul>
+
+            <h3>Technological Innovation</h3>
+            <p>
+                Apollo 11 demonstrated unprecedented technological achievements in navigation, propulsion, and life support systems. The Lunar Module's 
+                descent to the surface required real-time guidance and control, with Armstrong manually piloting the final approach to avoid a boulder-filled 
+                crater. The mission's success paved the way for five more successful lunar landings and established the foundation for modern space exploration.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="james-detail" class="gallery-detail-section">
+    <div class="detail-container">
+        <button class="close-btn" onclick="closeGalleryItem('james-detail')">✕</button>
+        <h2>James Webb Space Telescope: Peering into the Cosmic Dawn</h2>
+
+        <div class="video-placeholder-container">
+            <iframe 
+                width="100%" 
+                height="400" 
+                src="https://youtu.be/1Ul2tR7qxqM?si=3skgzX3vnO0xRl3k" 
+                title="JWST" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div class="detail-content">
+            <h3>Revolutionary Technology</h3>
+            <p>
+                The James Webb Space Telescope (JWST), launched on December 25, 2021, represents the most advanced astronomical instrument ever built. 
+                As the successor to the Hubble Space Telescope, JWST operates primarily in the infrared spectrum, allowing it to observe objects that 
+                are too distant, faint, or obscured for visible-light telescopes to detect. The telescope's primary mirror consists of 18 hexagonal 
+                segments made of beryllium coated with gold, which reflects infrared light efficiently.
+            </p>
+
+            <h3>Scientific Objectives</h3>
+            <p>
+                JWST's primary scientific goals include:
+            </p>
+            <ul>
+                <li><strong>Studying the First Galaxies:</strong> JWST can observe galaxies formed just a few hundred million years after the Big Bang, 
+                    providing insights into the early universe's structure and evolution.</li>
+                <li><strong>Star and Planet Formation:</strong> The telescope observes stellar nurseries and protoplanetary disks, revealing how stars 
+                    and planetary systems form.</li>
+                <li><strong>Exoplanet Atmospheres:</strong> JWST analyzes the atmospheric composition of distant exoplanets, searching for biosignatures 
+                    that might indicate the presence of life.</li>
+                <li><strong>Stellar Evolution:</strong> The telescope studies the life cycles of stars, from their birth in nebulae to their death as 
+                    white dwarfs or neutron stars.</li>
+            </ul>
+
+            <h3>Technical Specifications</h3>
+            <p>
+                JWST operates at a distance of approximately 1.5 million kilometers from Earth at the second Lagrange point (L2), where gravitational 
+                forces from the Earth and Sun balance the spacecraft's orbital motion. The telescope's infrared detectors operate at temperatures below 
+                7 Kelvin (-266°C), requiring a sophisticated multi-layer sunshield to protect the instruments from the heat of the Sun, Earth, and Moon.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="voyager-detail" class="gallery-detail-section">
+    <div class="detail-container">
+        <button class="close-btn" onclick="closeGalleryItem('voyager-detail')">✕</button>
+        <h2>Voyager Golden Record: A Message to the Stars</h2>
+
+        <div class="video-placeholder-container">
+            <iframe 
+                width="100%" 
+                height="400" 
+                src="https://youtu.be/Qz126SNxAts?si=ie8DYibkOY54Wa8F" 
+                title="Voyager" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div class="detail-content">
+            <h3>Purpose and Creation</h3>
+            <p>
+                The Voyager Golden Record is a phonograph record carried aboard the Voyager 1 and Voyager 2 spacecraft, launched in 1977. 
+                Created under the direction of astronomer Carl Sagan, the record serves as a time capsule and message from Earth to any 
+                extraterrestrial intelligence that might encounter the Voyager spacecraft. The record contains sounds and images selected 
+                to portray the diversity of life and culture on Earth.
+            </p>
+
+            <h3>Contents of the Record</h3>
+            <p>
+                The Golden Record includes:
+            </p>
+            <ul>
+                <li><strong>Greetings:</strong> Spoken greetings in 55 languages, from Akkadian to Zulu, representing humanity's linguistic diversity.</li>
+                <li><strong>Natural Sounds:</strong> Recordings of Earth's natural phenomena, including thunder, rain, wind, waves, and animal calls 
+                    (whales, birds, insects).</li>
+                <li><strong>Musical Selections:</strong> A curated collection of music from diverse cultures and eras, including Bach, Beethoven, 
+                    Mozart, Indian classical music, and various folk traditions.</li>
+                <li><strong>Scientific Images:</strong> 116 images encoded in analog form, depicting Earth's landscapes, human activities, scientific 
+                    diagrams, and mathematical concepts.</li>
+                <li><strong>Brain Waves:</strong> A recording of brain waves from a human subject, representing the electrical activity of human consciousness.</li>
+            </ul>
+
+            <h3>Scientific and Cultural Significance</h3>
+            <p>
+                The Voyager Golden Record represents humanity's attempt to communicate beyond our planet, transcending the boundaries of language, 
+                culture, and time. It embodies the belief that there is value in sharing our achievements, creativity, and diversity with the cosmos. 
+                The record is a testament to human optimism and our desire to connect with the universe, regardless of the probability of contact.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="cmb-detail" class="gallery-detail-section">
+    <div class="detail-container">
+        <button class="close-btn" onclick="closeGalleryItem('cmb-detail')">✕</button>
+        <h2>Cosmic Microwave Background: The Universe's Oldest Light</h2>
+
+
+        <div class="video-placeholder-container">
+            <iframe 
+                width="100%" 
+                height="400" 
+                src="https://youtu.be/nj2iEDwav6o?si=q59f6cqlLhQ_edtD" 
+                title="CMB" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        
+        <div class="detail-content">
+            <h3>What is the Cosmic Microwave Background?</h3>
+            <p>
+                The Cosmic Microwave Background (CMB) is the oldest electromagnetic radiation in the observable universe, dating back approximately 
+                380,000 years after the Big Bang. It is the remnant thermal radiation from the hot, dense early universe, now cooled to a temperature 
+                of approximately 2.725 Kelvin (-270.425°C). The CMB fills all of space uniformly and represents a snapshot of the universe during 
+                the epoch of recombination, when electrons and protons combined to form neutral hydrogen atoms, allowing light to travel freely for 
+                the first time.
+            </p>
+
+            <h3>Physical Properties and Temperature</h3>
+            <p>
+                The CMB exhibits a nearly perfect blackbody spectrum with a temperature of T = 2.725 ± 0.001 K. The energy density of the CMB can 
+                be expressed using the Stefan-Boltzmann law:
+            </p>
+            <div class="equation-box">
+                <p><strong>Energy Density:</strong></p>
+                <p>u = aT<sup>4</sup></p>
+                <p>where a = (4σ/c) is the radiation constant, σ is the Stefan-Boltzmann constant, and c is the speed of light.</p>
+            </div>
+
+            <h3>Anisotropies and Power Spectrum</h3>
+            <p>
+                Although the CMB appears nearly uniform, it exhibits tiny temperature fluctuations (anisotropies) of about one part in 100,000. 
+                These anisotropies are crucial for understanding the structure of the universe, as they represent the seeds of galaxies and large-scale 
+                cosmic structures. The CMB power spectrum is typically expressed in terms of the multipole moments:
+            </p>
+            <div class="equation-box">
+                <p><strong>Power Spectrum Definition:</strong></p>
+                <p>C<sub>ℓ</sub> = ⟨|a<sub>ℓm</sub>|²⟩</p>
+                <p>where a<sub>ℓm</sub> are the spherical harmonic coefficients of the temperature field, and the angle brackets denote ensemble averaging.</p>
+            </div>
+
+            <h3>Recombination and Decoupling</h3>
+            <p>
+                The CMB originates from the epoch of recombination, when the universe cooled sufficiently for electrons and protons to combine into 
+                neutral hydrogen atoms. This process occurred at a redshift of approximately z ≈ 1100, corresponding to a time of about 380,000 years 
+                after the Big Bang. The optical depth to Thomson scattering can be expressed as:
+            </p>
+            <div class="equation-box">
+                <p><strong>Optical Depth:</strong></p>
+                <p>τ = ∫<sub>0</sub><sup>z</sup> σ<sub>T</sub> n<sub>e</sub> c dt/dz dz</p>
+                <p>where σ<sub>T</sub> is the Thomson scattering cross-section, n<sub>e</sub> is the electron number density, and dt/dz is the inverse Hubble parameter.</p>
+            </div>
+
+            <h3>Observational Evidence and Measurements</h3>
+            <p>
+                The CMB was accidentally discovered in 1964 by Arno Penzias and Robert Wilson, who detected unexpected microwave radiation while working 
+                with a radio antenna. Since then, numerous satellites have mapped the CMB with increasing precision, including COBE (1989-1993), WMAP 
+                (2001-2010), and Planck (2009-2013). These observations have provided unprecedented constraints on cosmological parameters, including:
+            </p>
+            <ul>
+                <li><strong>Baryon Density:</strong> Ω<sub>b</sub>h² ≈ 0.022</li>
+                <li><strong>Cold Dark Matter Density:</strong> Ω<sub>c</sub>h² ≈ 0.120</li>
+                <li><strong>Age of the Universe:</strong> t₀ ≈ 13.8 billion years</li>
+                <li><strong>Hubble Constant:</strong> H₀ ≈ 67.4 km/s/Mpc (from Planck data)</li>
+            </ul>
+
+            <h3>Acoustic Oscillations and Baryon Acoustic Oscillations (BAO)</h3>
+            <p>
+                The CMB power spectrum exhibits characteristic peaks and troughs that result from acoustic oscillations in the primordial plasma. 
+                These oscillations are driven by the competition between gravitational collapse and radiation pressure. The first acoustic peak 
+                occurs at a multipole moment of approximately ℓ ≈ 220, corresponding to the sound horizon at the time of recombination. The 
+                relationship between the multipole moment and the angular scale is:
+            </p>
+            <div class="equation-box">
+                <p><strong>Angular Scale:</strong></p>
+                <p>θ ≈ 180°/ℓ</p>
+                <p>For the first peak, θ ≈ 0.8°, which corresponds to structures about 150,000 light-years across at the distance of the CMB.</p>
+            </div>
+
+            <h3>Cosmological Implications</h3>
+            <p>
+                The CMB provides direct evidence for the Big Bang theory and the hot, dense early universe. The uniformity of the CMB supports the 
+                cosmological principle, which states that the universe is homogeneous and isotropic on large scales. The observed anisotropies, combined 
+                with measurements from other cosmological probes (such as Type Ia supernovae and baryon acoustic oscillations), have led to the 
+                discovery of cosmic acceleration and the existence of dark energy, which comprises approximately 68% of the universe's energy density.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="sputnik-detail" class="gallery-detail-section">
+    <div class="detail-container">
+        <button class="close-btn" onclick="closeGalleryItem('sputnik-detail')">✕</button>
+        <h2>Sputnik 1: The Dawn of the Space Age</h2>
+
+        <div class="video-placeholder-container">
+            <iframe 
+                width="100%" 
+                height="400" 
+                src="https://youtu.be/qvPzUAeWZZY?si=ZGYFyeBJ7IGzJcVa" 
+                title="Sputnik1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div class="detail-content">
+            <h3>Historical Significance</h3>
+            <p>
+                Sputnik 1, launched by the Soviet Union on October 4, 1957, was the first artificial Earth satellite and marked the beginning of 
+                the Space Age. This polished metal sphere, measuring 58 centimeters (23 inches) in diameter and weighing 83.6 kilograms (184 pounds), 
+                orbited Earth every 96 minutes at an altitude of 215 to 965 kilometers. The successful launch shocked the Western world and intensified 
+                the Cold War rivalry between the Soviet Union and the United States.
+            </p>
+
+            <h3>Technical Specifications</h3>
+            <p>
+                Sputnik 1 was a relatively simple satellite by modern standards, but it represented a remarkable achievement in engineering and 
+                rocketry. The satellite consisted of:
+            </p>
+            <ul>
+                <li><strong>Structure:</strong> A polished aluminum alloy sphere with four external radio antennas.</li>
+                <li><strong>Power Source:</strong> Silver-zinc batteries providing power for the radio transmitter.</li>
+                <li><strong>Radio Transmitter:</strong> Operating at frequencies of 20.005 and 40.002 MHz, transmitting a simple "beep-beep" signal 
+                    that could be detected by radio operators around the world.</li>
+                <li><strong>Orbital Characteristics:</strong> An elliptical orbit with a perigee of 215 km and an apogee of 965 km above Earth's surface.</li>
+            </ul>
+
+            <h3>Scientific Achievements</h3>
+            <p>
+                Although Sputnik 1 carried no scientific instruments, its launch provided valuable information about the upper atmosphere and the 
+                propagation of radio waves through the ionosphere. The satellite's radio signals allowed scientists to study the ionosphere's electron 
+                density and to measure the satellite's orbital decay due to atmospheric drag. This data was crucial for understanding the structure 
+                of Earth's upper atmosphere and for designing future satellites and spacecraft.
+            </p>
+
+            <h3>Impact on Space Exploration and Science</h3>
+            <p>
+                The launch of Sputnik 1 triggered a dramatic shift in global priorities and funding for space exploration. In the United States, the 
+                successful Soviet launch prompted the creation of NASA (National Aeronautics and Space Administration) in 1958 and the initiation of 
+                the Apollo program, which ultimately led to the Moon landings. The Space Age opened new frontiers in science, technology, and human 
+                exploration, leading to advances in satellite communications, weather forecasting, GPS navigation, and our understanding of the cosmos.
+            </p>
+
+            <h3>Legacy</h3>
+            <p>
+                Sputnik 1 remains a symbol of human achievement and the beginning of humanity's expansion into space. The satellite operated for 
+                three weeks before its batteries were exhausted, and it remained in orbit for three months before burning up in the atmosphere on 
+                January 4, 1958. Today, Sputnik 1 is remembered not just as a technological achievement, but as a pivotal moment in human history 
+                that opened the door to space exploration and changed the course of civilization.
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleGalleryItem(detailId) {
+        const element = document.getElementById(detailId);
+        if (element) {
+            const allSections = document.querySelectorAll('.gallery-detail-section');
+            allSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            element.style.display = 'block';
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function closeGalleryItem(detailId) {
+        const element = document.getElementById(detailId);
+        if (element) {
+            element.style.display = 'none';
+        }
+    }
+
+    window.addEventListener('load', function() {
+        const allSections = document.querySelectorAll('.gallery-detail-section');
+        allSections.forEach(section => {
+            section.style.display = 'none';
+        });
+    });
+</script>
+
+{% endblock %}

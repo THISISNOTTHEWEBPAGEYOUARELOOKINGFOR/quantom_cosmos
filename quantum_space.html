@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}Quantum Space - Quantum Cosmos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>⚛️ Quantum Space</h1>
+    <p>Exploring the quantum nature of reality and the universe at its smallest scales.</p>
+</section>
+
+<section class="content-section">
+    <h2>What is Quantum Mechanics?</h2>
+    <p>Quantum mechanics is the branch of physics that describes the behavior of matter and energy at the atomic and subatomic scales. At these scales, the classical laws of physics break down, and particles behave in ways that seem counterintuitive to our everyday experience. Quantum mechanics reveals that reality at its most fundamental level is probabilistic rather than deterministic, and that observation itself can affect the outcome of physical processes.</p>
+</section>
+
+<section class="content-section">
+    <h2>Historical Development of Quantum Mechanics</h2>
+    <p><strong>The Quantum Revolution (1900-1930):</strong> The birth of quantum mechanics began with Max Planck's proposal in 1900 that energy is quantized. Albert Einstein's explanation of the photoelectric effect in 1905 provided experimental support. Niels Bohr's atomic model (1913) introduced quantized electron orbits. In the 1920s, Werner Heisenberg, Erwin Schrödinger, and Paul Dirac developed the mathematical formalism of quantum mechanics.</p>
+    
+    <p><strong>The Interpretation Problem (1930s-present):</strong> While the mathematical framework was established by the 1930s, physicists have debated its interpretation. The Copenhagen interpretation emphasizes the role of observation. The many-worlds interpretation suggests all possible outcomes occur in parallel universes. Other interpretations continue to be explored.</p>
+</section>
+
+<section class="content-section">
+    <h2>Key Concepts in Quantum Mechanics</h2>
+    
+    <h3>Superposition</h3>
+    <p>In quantum mechanics, a particle can exist in a superposition of multiple states simultaneously until measured. An electron can be in multiple locations at once. Only when we measure does it "collapse" into a definite state. This is fundamentally different from classical physics.</p>
+    
+    <h3>Entanglement</h3>
+    <p>Quantum entanglement occurs when two or more particles become correlated such that the quantum state of one cannot be described independently of the others, even if separated by vast distances. Measuring one entangled particle instantly affects the other, regardless of distance. This phenomenon has been experimentally verified countless times.</p>
+    
+    <h3>Uncertainty Principle</h3>
+    <p>Werner Heisenberg's uncertainty principle states that certain pairs of physical properties cannot be simultaneously known to arbitrary precision. The more precisely you know a particle's position, the less precisely you can know its momentum. This is not a measurement limitation but a fundamental property of nature.</p>
+    
+    <h3>Wave-Particle Duality</h3>
+    <p>Quantum objects exhibit properties of both waves and particles. Electrons and photons can behave like particles or waves depending on how we observe them. This duality is one of the most profound aspects of quantum mechanics.</p>
+</section>
+
+<section class="content-section">
+    <h2>Famous Quantum Thought Experiments</h2>
+    
+    <h3>Schrödinger's Cat</h3>
+    <p>Erwin Schrödinger proposed this thought experiment in 1935 to illustrate the absurdity of applying quantum superposition to macroscopic objects. Imagine a cat locked in a sealed box with a quantum device that has a 50% chance of releasing poison. According to quantum mechanics, until we open the box, the cat exists in a superposition of being both alive and dead. Schrödinger used this to argue that quantum superposition cannot apply to everyday objects.</p>
+    
+    <h3>The Double-Slit Experiment</h3>
+    <p>In this experiment, particles are fired at a barrier with two slits. When we don't observe which slit the particle goes through, it behaves like a wave, creating an interference pattern. However, when we observe which slit it passes through, it behaves like a particle, and the interference pattern disappears. This demonstrates that observation fundamentally affects quantum behavior.</p>
+    
+    <h3>Quantum Tunneling</h3>
+    <p>Quantum tunneling is a phenomenon where a particle can pass through a potential energy barrier that it classically should not be able to cross. An electron can tunnel through a barrier even without enough energy to climb over it. This is possible because of the wave nature of quantum particles. Tunneling is responsible for radioactive decay, nuclear fusion in stars, and tunnel diodes.</p>
+</section>
+
+<section class="content-section">
+    <h2>Meet the Quantum Pioneers</h2>
+    <p>Below are some of the greatest scientists who contributed to quantum mechanics. Click on a scientist to learn about their life and contributions.</p>
+    
+    <div class="scientists-grid">
+        <div class="scientist-card" onclick="toggleScientist('planck')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/planck.png') }}" alt="Max Planck Image">
+            </div>
+            <h3>📊 Max Planck</h3>
+            <p>Founder of Quantum Theory</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('einstein')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/einstein.png') }}" alt="Albert Einstein Image">
+            </div>
+            <h3>🧠 Albert Einstein</h3>
+            <p>Photoelectric Effect</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('bohr')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/bohr.png') }}" alt="Niels Bohr Image">
+            </div>
+            <h3>⚛️ Niels Bohr</h3>
+            <p>Atomic Model</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('heisenberg')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/heisenberg.png') }}" alt="Werner Heisenberg Image">
+            </div>
+            <h3>🎯 Werner Heisenberg</h3>
+            <p>Uncertainty Principle</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('schrodinger')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/schrodinger.png') }}" alt="Erwin Schrödinger Image">
+            </div>
+            <h3>🐱 Erwin Schrödinger</h3>
+            <p>Wave Equation</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('dirac')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/dirac.png') }}" alt="Paul Dirac Image">
+            </div>
+            <h3>✨ Paul Dirac</h3>
+            <p>Quantum Field Theory</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('feynman')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/feynman.png') }}" alt="Richard Feynman Image">
+            </div>
+            <h3>🎨 Richard Feynman</h3>
+            <p>Quantum Electrodynamics</p>
+        </div>
+        <div class="scientist-card" onclick="toggleScientist('bell')">
+            <div class="scientist-card-image">
+                <img src="{{ url_for('static', filename='img/bell.png') }}" alt="John Bell Image">
+            </div>
+            <h3>🔗 John Bell</h3>
+            <p>Bell's Theorem</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="planck" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/planck.png') }}" alt="Max Planck Image" class="detail-image">
+    </div>
+    <h2>Max Planck (1858-1947)</h2>
+    <h3>Life and Career</h3>
+    <p>Max Karl Ernst Ludwig Planck was a German theoretical physicist born in Kiel. He received his doctorate from the University of Munich and spent most of his career at the University of Berlin. Planck was a conservative man who believed in classical physics, yet he was forced by experimental evidence to propose a revolutionary idea.</p>
+    
+    <h3>The Quantum Hypothesis</h3>
+    <p>In 1900, Planck proposed that energy is not continuous but comes in discrete packets called quanta. This solved the ultraviolet catastrophe problem. Planck's equation E = hν (where h is Planck's constant) perfectly explained blackbody radiation spectra.</p>
+    
+    <h3>Legacy</h3>
+    <p>Planck's quantum hypothesis was the seed from which all quantum mechanics grew. He received the Nobel Prize in Physics in 1918. Despite his revolutionary contribution, Planck was troubled by some implications of quantum mechanics, particularly its probabilistic nature.</p>
+</section>
+
+
+<section id="einstein" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/einstein.png') }}" alt="Albert Einstein Image" class="detail-image">
+    </div>
+    <h2>Albert Einstein (1879-1955)</h2>
+    <h3>Life and Career</h3>
+    <p>Albert Einstein was a German-born theoretical physicist who revolutionized physics with his theories of relativity. Born in Ulm, he worked as a patent clerk while developing groundbreaking theories and later became a professor at universities in Switzerland, Prague, and Berlin.</p>
+    
+    <h3>Contributions to Quantum Mechanics</h3>
+    <p>In 1905, Einstein explained the photoelectric effect by proposing that light consists of particles called photons. This explanation earned him the Nobel Prize in Physics in 1921 and provided crucial support for Planck's quantum hypothesis.</p>
+    
+    <h3>Skepticism of Quantum Mechanics</h3>
+    <p>Despite his contributions, Einstein was skeptical of quantum mechanics' probabilistic interpretation. He famously said, "God does not play dice with the universe." In 1935, he published the EPR paper arguing quantum mechanics was incomplete, but subsequent experiments proved him wrong on this issue.</p>
+</section>
+
+
+<section id="bohr" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/bohr.png') }}" alt="Niels Bohr Image" class="detail-image">
+    </div>
+    <h2>Niels Bohr (1885-1962)</h2>
+    <h3>Life and Career</h3>
+    <p>Niels Henrik David Bohr was a Danish physicist who made foundational contributions to atomic structure and quantum theory. Born in Copenhagen, he studied at the University of Copenhagen and worked with J.J. Thomson and Ernest Rutherford. He founded the Institute of Theoretical Physics in Copenhagen.</p>
+    
+    <h3>The Bohr Model</h3>
+    <p>In 1913, Bohr proposed that electrons orbit the nucleus in discrete energy levels. Electrons could jump between levels by absorbing or emitting photons of specific energies. This model explained discrete spectral lines and was a major step toward understanding atomic structure.</p>
+    
+    <h3>The Copenhagen Interpretation</h3>
+    <p>Bohr was one of the architects of the Copenhagen interpretation, which emphasizes the role of observation and measurement. According to this interpretation, quantum objects don't have definite properties until measured. Bohr engaged in famous debates with Einstein defending this interpretation.</p>
+</section>
+
+
+<section id="heisenberg" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/heisenberg.png') }}" alt="Werner Heisenberg Image" class="detail-image">
+    </div>
+    <h2>Werner Heisenberg (1901-1976)</h2>
+    <h3>Life and Career</h3>
+    <p>Werner Karl Heisenberg was a German theoretical physicist born in Würzburg. He studied at the University of Munich and worked with Niels Bohr and Max Born. Heisenberg made fundamental contributions to quantum mechanics and won the Nobel Prize in Physics in 1932.</p>
+    
+    <h3>The Uncertainty Principle</h3>
+    <p>In 1927, Heisenberg formulated the uncertainty principle, stating that certain pairs of physical properties cannot be simultaneously known to arbitrary precision. This is not a measurement limitation but a fundamental property of nature with profound implications for our understanding of reality.</p>
+    
+    <h3>Matrix Mechanics</h3>
+    <p>Heisenberg developed matrix mechanics, one of the first formulations of quantum mechanics. In this formulation, physical quantities are represented by matrices. Although mathematically equivalent to Schrödinger's wave mechanics, Heisenberg's approach provided crucial insights into quantum theory's structure.</p>
+</section>
+
+
+<section id="schrodinger" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/schrodinger.png') }}" alt="Erwin Schrödinger Image" class="detail-image">
+    </div>
+    <h2>Erwin Schrödinger (1887-1961)</h2>
+    <h3>Life and Career</h3>
+    <p>Erwin Rudolf Josef Alexander Schrödinger was an Austrian physicist born in Vienna. He studied physics and mathematics at the University of Vienna and worked at universities in Stuttgart, Breslau, Berlin, Oxford, Dublin, and Vienna. He won the Nobel Prize in Physics in 1933.</p>
+    
+    <h3>The Schrödinger Equation</h3>
+    <p>In 1926, Schrödinger formulated the wave equation that bears his name. This equation describes how the quantum state of a physical system changes over time. The Schrödinger equation is the fundamental equation of quantum mechanics used to calculate properties of atoms and molecules.</p>
+    
+    <h3>Superposition and the Cat Paradox</h3>
+    <p>Schrödinger developed the concept of superposition—that a quantum system can exist in a combination of multiple states simultaneously. He proposed the famous thought experiment of Schrödinger's cat to illustrate paradoxes arising when quantum mechanics applies to macroscopic objects.</p>
+</section>
+
+
+<section id="dirac" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/dirac.png') }}" alt="Paul Dirac Image" class="detail-image">
+    </div>
+    <h2>Paul Dirac (1902-1984)</h2>
+    <h3>Life and Career</h3>
+    <p>Paul Adrien Maurice Dirac was a British theoretical physicist born in Bristol. He studied electrical engineering and mathematics at the University of Bristol and earned his doctorate from Cambridge University. He spent most of his career at Cambridge and won the Nobel Prize in Physics in 1933.</p>
+    
+    <h3>Quantum Field Theory and Antimatter</h3>
+    <p>Dirac combined quantum mechanics with special relativity to develop the Dirac equation, describing fermion behavior. The equation predicted antimatter—particles with the same mass as ordinary particles but opposite charge. The positron was discovered in 1932, confirming Dirac's prediction.</p>
+    
+    <h3>Mathematical Beauty</h3>
+    <p>Dirac believed in the importance of mathematical beauty in physics. He famously said, "It is more important to have beauty in one's equations than to have them fit an experiment." This philosophy guided his research and led to elegant and powerful equations demonstrating the deep connection between mathematics and the physical world.</p>
+</section>
+
+
+<section id="feynman" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/feynman.png') }}" alt="Richard Feynman Image" class="detail-image">
+    </div>
+    <h2>Richard Feynman (1918-1988)</h2>
+    <h3>Life and Career</h3>
+    <p>Richard Phillips Feynman was an American theoretical physicist born in New York City. He studied at MIT and earned his doctorate from Princeton under John Wheeler. Feynman worked on the Manhattan Project and later held positions at Cornell and Caltech. He won the Nobel Prize in Physics in 1965.</p>
+    
+    <h3>Quantum Electrodynamics (QED)</h3>
+    <p>Feynman developed a new approach to quantum field theory called quantum electrodynamics (QED), describing electron-photon interactions. He introduced Feynman diagrams, pictorial representations of quantum processes that became essential tools in particle physics. QED makes predictions agreeing with experiments to extraordinary precision.</p>
+    
+    <h3>The Feynman Lectures</h3>
+    <p>Feynman was renowned for explaining complex physics concepts clearly and intuitively. His "Feynman Lectures on Physics" are considered classics of physics education. He believed that truly understanding something means explaining it simply. He also contributed to quantum computing and path integral formulation.</p>
+</section>
+
+
+<section id="bell" class="scientist-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/bell.png') }}" alt="John Bell Image" class="detail-image">
+    </div>
+    <h2>John Bell (1928-1990)</h2>
+    <h3>Life and Career</h3>
+    <p>John Stewart Bell was a Northern Irish physicist born in Belfast. He studied at Queen's University Belfast and later worked at CERN (European Organization for Nuclear Research) in Geneva. Bell made fundamental contributions to quantum mechanics and particle physics.</p>
+    
+    <h3>Bell's Theorem</h3>
+    <p>In 1964, Bell proved a remarkable theorem showing that no local hidden variable theory can reproduce all quantum mechanics predictions. Bell's theorem implies that either quantum mechanics is fundamentally nonlocal or nature is fundamentally indeterminate. Subsequent experiments confirmed that nature violates Bell's inequalities.</p>
+    
+    <h3>Quantum Entanglement and Nonlocality</h3>
+    <p>Bell's work provided a rigorous mathematical framework for understanding quantum entanglement and nonlocal correlations. His theorem showed that Einstein's hope for a local, realistic theory was impossible. Bell's work has had profound implications for quantum mechanics foundations and led to quantum cryptography and quantum computing.</p>
+</section>
+
+<section class="content-section">
+    <h2>Modern Applications of Quantum Mechanics</h2>
+    <p><strong>Quantum Computing:</strong> Quantum computers use quantum bits (qubits) that can exist in superposition, allowing exponentially faster calculations for certain problems. Companies like IBM and Google are developing quantum computers.</p>
+    <p><strong>Quantum Cryptography:</strong> Quantum key distribution uses quantum mechanics properties to create unbreakable encryption. Any eavesdropping attempt disturbs quantum states and reveals the intruder.</p>
+    <p><strong>Laser Technology:</strong> Lasers rely on stimulated emission, a quantum mechanical process. They're used in medicine, telecommunications, and countless other applications.</p>
+    <p><strong>Semiconductors:</strong> Electron behavior in semiconductors is governed by quantum mechanics. Understanding quantum mechanics was essential for developing transistors and integrated circuits powering modern electronics.</p>
+</section>
+
+<script>
+function toggleScientist(id) {
+    const sections = document.querySelectorAll('.scientist-section');
+    sections.forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    const selected = document.getElementById(id);
+    if (selected) {
+        selected.style.display = 'block';
+        selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+</script>
+
+<style>
+.scientists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .scientists-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* عمودان على الأقل */
+        gap: 15px;
+    }
+}
+
+.scientist-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(30, 144, 255, 0.2));
+    border: 2px solid var(--cosmic-purple);
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.scientist-card:hover {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(30, 144, 255, 0.4));
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+}
+
+.scientist-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(75, 0, 130, 0.5); 
+    backdrop-filter: blur(5px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(100%); 
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 5; 
+}
+
+.scientist-card:hover .scientist-card-image {
+    opacity: 1;
+    transform: translateY(0); 
+}
+
+.scientist-card-image img {
+    width: 100px; 
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--star-light);
+    box-shadow: 0 0 15px var(--nebula-pink);
+}
+
+.scientist-card h3, .scientist-card p {
+    position: relative;
+    z-index: 10; 
+}
+
+.scientist-card h3 {
+    color: var(--nebula-blue);
+    margin-bottom: 10px;
+}
+
+.scientist-section {
+    background-color: var(--dark-blue);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border-left: 5px solid var(--nebula-pink);
+}
+
+.scientist-section h2 {
+    color: var(--nebula-pink);
+    margin-bottom: 20px;
+}
+
+.scientist-section h3 {
+    color: var(--nebula-blue);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+</style>
+
+{% endblock %}

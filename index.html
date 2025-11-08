@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}The Gateway to the Universe - Quantum Cosmos{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-image-container">
+        <img src="{{ url_for('static', filename='img/everything.png') }}" alt="Everything Image">
+    </div>
+    <h1>✨ Quantum Cosmos: Explore the Secrets of the Universe ✨</h1>
+    <p>A visually immersive, interactive journey through space — exploring black holes, stars, nebulas, galaxies, and quantum space phenomena.</p>
+</section>
+
+<section class="sections-grid">
+    <a href="{{ url_for('black_holes') }}" class="section-card black-holes">
+        <div class="section-card-image">
+            <img src="{{ url_for('static', filename='img/black_holes.png') }}" alt="Black Holes Image">
+        </div>
+        <h2>🔭 Black Holes</h2>
+        <p>Discover the secrets of extreme gravity and the event horizon.</p>
+    </a>
+    <a href="{{ url_for('nebulas') }}" class="section-card nebulas">
+        <div class="section-card-image">
+            <img src="{{ url_for('static', filename='img/nebulas.png') }}" alt="Nebulas Image">
+        </div>
+        <h2>🌌 Nebulas</h2>
+        <p>Witness the colorful clouds of gas and dust where stars are born.</p>
+    </a>
+    <a href="{{ url_for('stars') }}" class="section-card stars">
+        <div class="section-card-image">
+            <img src="{{ url_for('static', filename='img/stars.png') }}" alt="Stars Image">
+        </div>
+        <h2>🌠 Stars</h2>
+        <p>Learn about the stellar life cycle from birth to death.</p>
+    </a>
+    <a href="{{ url_for('galaxies') }}" class="section-card galaxies">
+        <div class="section-card-image">
+            <img src="{{ url_for('static', filename='img/galaxies.png') }}" alt="Galaxies Image">
+        </div>
+        <h2>🪐 Galaxies</h2>
+        <p>Explore the massive star systems that make up the universe.</p>
+    </a>
+    <a href="{{ url_for('quantum_space') }}" class="section-card quantum-space">
+        <div class="section-card-image">
+            <img src="{{ url_for('static', filename='img/quantum_space.png') }}" alt="Quantum Space Image">
+        </div>
+        <h2>⚛️ Quantum Space</h2>
+        <p>Delve into the world of virtual particles and spacetime curvature.</p>
+    </a>
+    <a href="{{ url_for('gallery') }}" class="section-card gallery">
+        <div class="section-card-image">
+            <img src="{{ url_for('static', filename='img/gallery.png') }}" alt="Gallery Image">
+        </div>
+        <h2>📸 Gallery</h2>
+        <p>A collection of the most beautiful images from NASA and JWST.</p>
+    </a>
+</section>
+{% endblock %}

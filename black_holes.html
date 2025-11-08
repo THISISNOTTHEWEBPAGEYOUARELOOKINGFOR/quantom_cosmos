@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}Black Holes - Quantum Cosmos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>🔭 Black Holes</h1>
+    <p>The most mysterious and powerful objects in the universe.</p>
+</section>
+
+<section class="content-section">
+    <h2>What is a Black Hole?</h2>
+    <p>A black hole is a region of spacetime where gravity is so strong that nothing—not even light—can escape from within its event horizon. Black holes form when massive stars reach the end of their lives and collapse catastrophically under their own gravity. They are among the most extreme objects in the universe, where the laws of physics are tested to their limits.</p>
+</section>
+
+<section class="content-section">
+    <h2>Explore Different Types of Black Holes</h2>
+    <p>Black holes come in different sizes and masses. Click on a type below to learn more about its characteristics, formation, and role in the universe.</p>
+    
+    <div class="options-grid">
+        <div class="option-card" onclick="toggleOption('stellar')">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/stellar.png') }}" alt="Stellar Black Holes Image">
+            </div>
+            <h3>🌑 Stellar Black Holes</h3>
+            <p>Formed from collapsed massive stars</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('supermassive')">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/supermassive.png') }}" alt="Supermassive Black Holes Image">
+            </div>
+            <h3>⚫ Supermassive Black Holes</h3>
+            <p>Found at the centers of galaxies</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('ultramassive')">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/ultramassive.png') }}" alt="Ultramassive Black Holes Image">
+            </div>
+            <h3>🕳️ Ultramassive Black Holes</h3>
+            <p>The largest black holes in the universe</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('intermediate')">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/intermediate.png') }}" alt="Intermediate Black Holes Image">
+            </div>
+            <h3>✨ Intermediate Black Holes</h3>
+            <p>The missing link between stellar and supermassive</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('primordial')">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/primordial.png') }}" alt="Primordial Black Holes Image">
+            </div>
+            <h3>🌌 Primordial Black Holes</h3>
+            <p>Hypothetical black holes formed in the early universe</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="stellar" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/stellar.png') }}" alt="Stellar Black Hole Image" class="detail-image">
+    </div>
+    <h2>Stellar Black Holes</h2>
+    <h3>Formation</h3>
+    <p>Stellar black holes form when massive stars (at least 20-25 times the mass of our Sun) exhaust their nuclear fuel. The core collapses catastrophically in a supernova explosion, compressing all the star's mass into an incredibly dense point. If the remaining core is massive enough, it becomes a black hole with an event horizon typically 5-15 kilometers in diameter.</p>
+    
+    <h3>Characteristics</h3>
+    <p>These black holes typically have masses between 5 and 20 solar masses. They are relatively small but incredibly dense. Stellar black holes can be detected when they are part of a binary star system, where they pull material from a companion star, creating an accretion disk that emits X-rays.</p>
+    
+    <h3>Death and Evolution</h3>
+    <p>Stellar black holes do not truly "die" in the classical sense. However, according to Stephen Hawking's theory, all black holes emit radiation and slowly evaporate over extremely long timescales. A stellar black hole would take approximately 10^67 years to completely evaporate—far longer than the current age of the universe.</p>
+    
+    <h3>Role in Quantum Physics</h3>
+    <p>Stellar black holes provide crucial insights into quantum gravity. The study of Hawking radiation and black hole thermodynamics helps physicists understand the deep connection between quantum mechanics and general relativity, two pillars of modern physics that are normally incompatible.</p>
+</section>
+
+
+<section id="supermassive" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/supermassive.png') }}" alt="Supermassive Black Hole Image" class="detail-image">
+    </div>
+    <h2>Supermassive Black Holes</h2>
+    <h3>Formation</h3>
+    <p>Supermassive black holes, with masses ranging from millions to billions of times that of our Sun, are found at the centers of most large galaxies, including our own Milky Way. Their formation is still not completely understood, but they likely grew through a combination of mechanisms: accretion of matter and mergers with smaller black holes over billions of years.</p>
+    
+    <h3>Characteristics</h3>
+    <p>Despite their enormous mass, supermassive black holes have relatively low density near their event horizons. A supermassive black hole with a billion solar masses would have an event horizon larger than our solar system. They power active galactic nuclei and are responsible for the intense radiation and jets observed in many galaxies.</p>
+    
+    <h3>Death and Evolution</h3>
+    <p>Supermassive black holes evolve through accretion and mergers. When galaxies collide, their central supermassive black holes eventually merge, releasing enormous amounts of gravitational wave energy. Like all black holes, they theoretically evaporate through Hawking radiation, but this process would take an incomprehensibly long time.</p>
+    
+    <h3>Role in Quantum Physics</h3>
+    <p>Supermassive black holes are laboratories for testing quantum field theory in extreme gravitational environments. The study of their event horizons and the information paradox—whether information falling into a black hole is lost forever—has led to revolutionary insights in quantum mechanics and the holographic principle.</p>
+</section>
+
+
+<section id="ultramassive" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/ultramassive.png') }}" alt="Ultramassive Black Hole Image" class="detail-image">
+    </div>
+    <h2>Ultramassive Black Holes</h2>
+    <h3>Formation</h3>
+    <p>Ultramassive black holes are the largest black holes known, with masses exceeding 10 billion solar masses. They are found at the centers of the most massive galaxies. Their formation is even more mysterious than supermassive black holes, possibly involving the merger of multiple supermassive black holes or rapid accretion in the early universe.</p>
+    
+    <h3>Characteristics</h3>
+    <p>These colossal objects have event horizons that can be larger than our entire solar system. Despite their immense mass, the density near the event horizon of an ultramassive black hole can be surprisingly low—lower than water in some cases. This means an astronaut could theoretically cross the event horizon without being torn apart by tidal forces.</p>
+    
+    <h3>Death and Evolution</h3>
+    <p>Ultramassive black holes continue to grow through accretion and mergers. They shape the evolution of their host galaxies through powerful jets and radiation that can heat or cool the surrounding gas, regulating star formation. Their eventual fate, like all black holes, is to evaporate through Hawking radiation over timescales far exceeding the current age of the universe.</p>
+    
+    <h3>Role in Quantum Physics</h3>
+    <p>Ultramassive black holes challenge our understanding of quantum gravity and the nature of spacetime itself. The extreme conditions at their centers may require a complete theory of quantum gravity to fully understand. Recent observations of ultramassive black holes have provided unprecedented insights into the behavior of matter and energy in the strongest gravitational fields known.</p>
+</section>
+
+
+<section id="intermediate" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/intermediate.png') }}" alt="Intermediate Black Hole Image" class="detail-image">
+    </div>
+    <h2>Intermediate Black Holes (IMBHs)</h2>
+    <h3>Formation</h3>
+    <p>Intermediate-mass black holes are the "missing link" between stellar-mass black holes (5-100 solar masses) and supermassive black holes (millions to billions of solar masses). Their existence is strongly suggested by gravitational wave observations and X-ray sources in globular clusters, but they are difficult to confirm. They may form from the runaway collision of stars in dense star clusters or the merger of multiple stellar black holes.</p>
+    
+    <h3>Characteristics</h3>
+    <p>IMBHs typically range from 100 to 100,000 solar masses. They are too massive to be stellar black holes and too small to be supermassive. They are crucial for understanding how supermassive black holes grow in the early universe.</p>
+    
+    <h3>Role in Galaxy Evolution</h3>
+    <p>These black holes may act as "seeds" that eventually grow into the supermassive black holes found at the centers of galaxies. Their study helps fill the gap in our understanding of black hole demographics.</p>
+</section>
+
+
+<section id="primordial" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/primordial.png') }}" alt="Primordial Black Hole Image" class="detail-image">
+    </div>
+    <h2>Primordial Black Holes (PBHs)</h2>
+    <h3>Formation</h3>
+    <p>Primordial black holes are hypothetical black holes that did not form from the collapse of stars but instead formed in the very early universe, just moments after the Big Bang. They could have formed from the direct collapse of dense regions of matter due to pressure fluctuations.</p>
+    
+    <h3>Characteristics</h3>
+    <p>PBHs could theoretically range in size from the mass of an atom to the mass of thousands of Suns. Small PBHs would have already evaporated due to Hawking radiation. Larger PBHs are considered a potential candidate for dark matter, as they would be non-luminous and interact only gravitationally.</p>
+    
+    <h3>Role in Cosmology</h3>
+    <p>The existence of PBHs could provide answers to several cosmological puzzles, including the origin of dark matter, the formation of supermassive black holes, and the source of some gravitational wave events.</p>
+</section>
+
+
+<section class="content-section">
+    <h2>The Event Horizon: The Point of No Return</h2>
+    <p>The event horizon is the boundary of a black hole—the point of no return. It is not a physical surface, but a **mathematical boundary** in spacetime defined by the escape velocity equaling the speed of light. Once anything—matter, energy, or even light—crosses this threshold, it is irrevocably committed to falling toward the singularity.</p>
+    
+    <h3>Key Concepts of the Event Horizon</h3>
+    <ul>
+        <li><strong>Escape Velocity:</strong> At the event horizon, the speed required to escape the black hole's gravitational pull is exactly the speed of light (299,792,458 meters per second). Since nothing can travel faster than light, escape is impossible.</li>
+        <li><strong>Time Dilation:</strong> To an outside observer, time appears to slow down dramatically for an object approaching the event horizon. The object would appear to freeze and fade away just as it reaches the boundary, never truly crossing it from the observer's perspective.</li>
+        <li><strong>Tidal Forces:</strong> The strength of gravity changes rapidly over distance. For smaller, stellar-mass black holes, the tidal forces (the difference in gravitational pull between an object's head and feet) are so extreme that they would tear an object apart before it reaches the horizon (Spaghettification). For supermassive black holes, the horizon is much larger, making the tidal forces gentler at the boundary.</li>
+        <li><strong>The Information Paradox:</strong> The event horizon is central to one of physics' greatest unsolved problems. Quantum mechanics suggests that information cannot be destroyed, but general relativity suggests that all information about matter falling into a black hole is lost once it crosses the horizon. This conflict is the core of the Black Hole Information Paradox.</li>
+    </ul>
+</section>
+
+<section class="content-section">
+    <h2>Black Holes and Quantum Mechanics</h2>
+    <p>Black holes represent one of the most profound mysteries in physics: the intersection of quantum mechanics and general relativity. Stephen Hawking's discovery that black holes emit radiation revolutionized our understanding of these objects. This radiation arises from quantum effects near the event horizon, where virtual particle pairs are created, and one escapes while the other falls into the black hole.</p>
+</section>
+
+<section class="content-section fun-fact">
+    <h2>Fun Fact: Spaghettification</h2>
+    <p>If you fell into a stellar black hole, the difference in gravitational pull between your head and feet would stretch you like spaghetti—a process called "spaghettification" or the "noodle effect." However, if you fell into a supermassive black hole, you might not notice anything unusual as you crossed the event horizon, thanks to the lower tidal forces at the horizon of such massive objects!</p>
+</section>
+
+<script>
+function toggleOption(id) {
+
+    const sections = document.querySelectorAll('.detail-section');
+    sections.forEach(section => {
+        section.style.display = 'none';
+    });
+    
+
+    const selected = document.getElementById(id);
+    if (selected) {
+        selected.style.display = 'block';
+        selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+</script>
+
+<style>
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr; /* عمود واحد على الهواتف */
+        gap: 15px;
+    }
+}
+
+.option-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.15), rgba(30, 144, 255, 0.15));
+    border: 2px solid var(--nebula-blue);
+    padding: 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+
+
+.option-card:hover {
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.35), rgba(30, 144, 255, 0.35));
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 191, 255, 0.4);
+    border-color: var(--nebula-pink);
+}
+
+.option-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(75, 0, 130, 0.5); 
+    backdrop-filter: blur(5px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(100%); 
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 5; 
+}
+
+.option-card:hover .option-card-image {
+    opacity: 1;
+    transform: translateY(0); 
+}
+
+.option-card-image img {
+    width: 100px; 
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--star-light);
+    box-shadow: 0 0 15px var(--nebula-pink);
+}
+
+.option-card h3, .option-card p {
+    position: relative;
+    z-index: 10; 
+}
+
+.option-card:hover {
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.35), rgba(30, 144, 255, 0.35));
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 191, 255, 0.4);
+    border-color: var(--nebula-pink);
+}
+
+.option-card h3 {
+    color: var(--nebula-blue);
+    margin-bottom: 10px;
+}
+
+.detail-section {
+    background-color: var(--dark-blue);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border-left: 5px solid var(--nebula-pink);
+}
+
+.detail-section h2 {
+    color: var(--nebula-pink);
+    margin-bottom: 20px;
+}
+
+.detail-section h3 {
+    color: var(--nebula-blue);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+</style>
+
+{% endblock %}

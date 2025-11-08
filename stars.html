@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}Stars - Quantum Cosmos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>🌠 Stars</h1>
+    <p>Massive balls of plasma held together by gravity, powered by nuclear fusion.</p>
+</section>
+
+<section class="content-section">
+    <h2>What is a Star?</h2>
+    <p>A star is a massive, luminous sphere of plasma held together by its own gravity. Stars are powered by nuclear fusion reactions in their cores, where hydrogen atoms fuse to form helium, releasing enormous amounts of energy. This energy radiates outward as light and heat, making stars the primary sources of light and heat in the universe. Stars vary tremendously in size, mass, temperature, and luminosity, ranging from tiny red dwarfs to enormous blue supergiants.</p>
+</section>
+
+<section class="content-section">
+    <h2>Explore Different Types of Stars</h2>
+    <p>Stars are classified by their temperature, luminosity, mass, and evolutionary stage. Click on a star type below to discover its unique characteristics, lifecycle, and fate.</p>
+    
+    <div class="options-grid">
+        <div class="option-card" onclick="toggleOption('main-sequence')" style="--hover-image: url('{{ url_for('static', filename='img/main-sequence.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/main-sequence.png') }}" alt="Main Sequence Stars Image">
+            </div>
+            <h3>☀️ Main Sequence Stars</h3>
+            <p>The most common type of star</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('red-giant')" style="--hover-image: url('{{ url_for('static', filename='img/red-giant.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/red-giant.png') }}" alt="Red Giants Image">
+            </div>
+            <h3>🔴 Red Giants</h3>
+            <p>Dying stars in their expansion phase</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('white-dwarf')" style="--hover-image: url('{{ url_for('static', filename='img/white-dwarf.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/white-dwarf.png') }}" alt="White Dwarfs Image">
+            </div>
+            <h3>⚪ White Dwarfs</h3>
+            <p>Dense remnants of dead stars</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('neutron-star')" style="--hover-image: url('{{ url_for('static', filename='img/neutron-star.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/neutron-star.png') }}" alt="Neutron Stars Image">
+            </div>
+            <h3>⭐ Neutron Stars</h3>
+            <p>Incredibly dense stellar remnants</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('pulsar')" style="--hover-image: url('{{ url_for('static', filename='img/pulsar.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/pulsar.png') }}" alt="Pulsars Image">
+            </div>
+            <h3>💫 Pulsars</h3>
+            <p>Rotating neutron stars with beams</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('magnetar')" style="--hover-image: url('{{ url_for('static', filename='img/magnetar.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/magnetar.png') }}" alt="Magnetars Image">
+            </div>
+            <h3>🧲 Magnetars</h3>
+            <p>Neutron stars with extreme magnetic fields</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('supergiant')" style="--hover-image: url('{{ url_for('static', filename='img/supergiant.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/supergiant.png') }}" alt="Supergiants Image">
+            </div>
+            <h3>🌟 Supergiants</h3>
+            <p>The largest and most luminous stars</p>
+        </div>
+        <div class="option-card" onclick="toggleOption('brown-dwarf')" style="--hover-image: url('{{ url_for('static', filename='img/brown-dwarf.png') }}');">
+            <div class="option-card-image">
+                <img src="{{ url_for('static', filename='img/brown-dwarf.png') }}" alt="Brown Dwarfs Image">
+            </div>
+            <h3>🌑 Brown Dwarfs</h3>
+            <p>Failed stars between planets and stars</p>
+        </div>
+    </div>
+</section>
+
+<section id="main-sequence" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/main-sequence.png') }}" alt="Main Sequence Star Image" class="detail-image">
+    </div>
+    <h2>Main Sequence Stars</h2>
+    <h3>Overview</h3>
+    <p>Main sequence stars are the most abundant type of star in the universe, comprising about 90% of all stars. These stars are in a stable phase of their lives, fusing hydrogen into helium in their cores. Our Sun is a main sequence star, specifically a G-type yellow dwarf. Main sequence stars are characterized by a balance between the outward pressure from nuclear fusion and the inward pull of gravity.</p>
+    
+    <h3>Classification and Characteristics</h3>
+    <p>Main sequence stars are classified using the Hertzsprung-Russell (H-R) diagram, which plots luminosity against temperature. They range from small, cool red dwarfs (M-type, like Proxima Centauri) to massive, hot blue stars (O-type, like Rigel). The most common are red dwarfs, which burn their fuel slowly and can live for trillions of years. In contrast, massive blue stars exhaust their fuel in just a few million years.</p>
+    
+    <h3>Lifecycle</h3>
+    <p>A main sequence star spends the majority of its life in this phase—our Sun will remain on the main sequence for approximately 10 billion years total, and is currently about halfway through its main sequence lifetime. The duration depends on mass: more massive stars burn brighter and die younger, while less massive stars burn dimly and live much longer.</p>
+    
+    <h3>Examples</h3>
+    <p>Besides our Sun, famous main sequence stars include Sirius (A-type), Vega (A-type), Altair (A-type), and Proxima Centauri (M-type red dwarf). These stars demonstrate the wide variety within the main sequence classification.</p>
+</section>
+
+<section id="red-giant" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/red-giant.png') }}" alt="Red Giant Image" class="detail-image">
+    </div>
+    <h2>Red Giants</h2>
+    <h3>Formation and Characteristics</h3>
+    <p>Red giants form when a main sequence star exhausts the hydrogen fuel in its core. The core contracts and heats up, while the outer layers expand dramatically, cooling as they expand. This causes the star to become much larger (up to 100 times the Sun's radius) and appear reddish in color due to its cooler surface temperature (around 3,500-4,500 K). Despite being cooler than main sequence stars, red giants are often more luminous due to their enormous surface area.</p>
+    
+    <h3>Nuclear Fusion in Red Giants</h3>
+    <p>In red giants, hydrogen fusion shifts to a shell surrounding the inert helium core. Eventually, the core becomes hot enough (around 100 million Kelvin) to ignite helium fusion, creating carbon and oxygen. This process, called the "helium flash" in lower-mass stars, is one of the most dramatic events in stellar evolution.</p>
+    
+    <h3>Duration and Fate</h3>
+    <p>The red giant phase lasts roughly 1-2 billion years for stars like our Sun. During this time, the star loses significant mass through stellar winds. Eventually, the outer layers are shed, forming a planetary nebula, while the core becomes a white dwarf.</p>
+    
+    <h3>Examples</h3>
+    <p>Betelgeuse and Aldebaran are famous red giants visible to the naked eye. Betelgeuse, in particular, is a red supergiant and is expected to explode as a supernova in the relatively near future (astronomically speaking).</p>
+</section>
+
+<section id="white-dwarf" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/white-dwarf.png') }}" alt="White Dwarf Image" class="detail-image">
+    </div>
+    <h2>White Dwarfs</h2>
+    <h3>Formation and Composition</h3>
+    <p>White dwarfs are the dense, Earth-sized remnants of stars like our Sun that have shed their outer layers. A white dwarf is composed primarily of carbon and oxygen, supported by electron degeneracy pressure—a quantum mechanical effect where electrons resist being compressed further. A teaspoon of white dwarf material would weigh as much as an elephant on Earth.</p>
+    
+    <h3>Physical Properties</h3>
+    <p>White dwarfs are incredibly dense, with masses comparable to the Sun compressed into a volume similar to Earth. They have surface temperatures ranging from 8,000 to 16,000 Kelvin, making them appear white or blue-white. Despite their high temperatures, white dwarfs are not very luminous because of their small surface area.</p>
+    
+    <h3>Cooling and Evolution</h3>
+    <p>White dwarfs cool slowly over billions of years, gradually fading from white to red to black. This cooling process is so slow that no white dwarf has had time to cool completely since the Big Bang. Eventually, after trillions of years, white dwarfs will become black dwarfs—cold, dark remnants of dead stars.</p>
+    
+    <h3>Binary Systems</h3>
+    <p>In binary star systems, white dwarfs can accrete material from companion stars, becoming Type Ia supernovae when they accumulate enough mass to reignite thermonuclear fusion. These supernovae are crucial for measuring cosmic distances.</p>
+    
+    <h3>Examples</h3>
+    <p>Sirius B, the companion to the bright star Sirius, is the nearest white dwarf to Earth. Procyon B is another famous white dwarf in our stellar neighborhood.</p>
+</section>
+
+<section id="neutron-star" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/neutron-star.png') }}" alt="Neutron Star Image" class="detail-image">
+    </div>
+    <h2>Neutron Stars</h2>
+    <h3>Formation and Extreme Density</h3>
+    <p>Neutron stars form from the core collapse of massive stars (20-25+ solar masses) during supernova explosions. The entire mass of the core is compressed into a sphere only about 20 kilometers in diameter. The density is so extreme that a teaspoon of neutron star material would weigh about 6 billion tons on Earth. At these densities, electrons are forced into protons, creating neutrons and releasing neutrinos.</p>
+    
+    <h3>Physical Characteristics</h3>
+    <p>Neutron stars have surface temperatures of about 6 million Kelvin and surface gravities so strong that escape velocity is about one-third the speed of light. They are composed primarily of neutrons, with a thin crust of iron and heavier elements. The interior likely contains exotic states of matter, including a possible quark-gluon plasma in the core.</p>
+    
+    <h3>Observational Properties</h3>
+    <p>Neutron stars are difficult to detect directly because they are so small and cool relatively quickly. However, they are often detected as pulsars (rotating neutron stars) or through X-ray emission when they are in binary systems accreting material from companion stars.</p>
+    
+    <h3>Equation of State</h3>
+    <p>Understanding the internal structure of neutron stars is crucial for understanding the equation of state of matter at nuclear densities. Recent gravitational wave observations from neutron star mergers have provided unprecedented constraints on this equation of state.</p>
+</section>
+
+<section id="pulsar" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/pulsar.png') }}" alt="Pulsar Image" class="detail-image">
+    </div>
+    <h2>Pulsars</h2>
+    <h3>Discovery and Nature</h3>
+    <p>Pulsars are rotating neutron stars that emit beams of electromagnetic radiation from their magnetic poles. As the neutron star rotates, these beams sweep across space like a lighthouse beam. If Earth happens to lie in the path of one of these beams, we detect regular pulses of radio waves, X-rays, or gamma rays. The first pulsar was discovered in 1967 by Jocelyn Bell Burnell, initially thought to be a signal from extraterrestrial life and nicknamed "LGM-1" (Little Green Men).</p>
+    
+    <h3>Pulsar Timing and Precision</h3>
+    <p>Some pulsars, called millisecond pulsars, rotate hundreds of times per second, making them the most precise natural clocks known. Their timing is so precise that they rival atomic clocks. Pulsar timing arrays, which monitor dozens of pulsars, are being used to detect gravitational waves from supermassive black hole mergers.</p>
+    
+    <h3>Types of Pulsars</h3>
+    <p>There are several types of pulsars: radio pulsars (the most common), X-ray pulsars (often in binary systems), gamma-ray pulsars, and recycled pulsars (spun up by accretion from companion stars). Each type provides unique insights into neutron star physics.</p>
+    
+    <h3>Applications</h3>
+    <p>Pulsars have numerous scientific applications, from testing general relativity to serving as cosmic navigation beacons. The Hulse-Taylor pulsar provided the first indirect evidence for gravitational waves, earning a Nobel Prize.</p>
+</section>
+
+<section id="magnetar" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/magnetar.png') }}" alt="Magnetar Image" class="detail-image">
+    </div>
+    <h2>Magnetars</h2>
+    <h3>Extreme Magnetic Fields</h3>
+    <p>Magnetars are a special class of neutron stars with the most powerful magnetic fields known in the universe—up to 1000 times stronger than typical neutron star magnetic fields. A magnetar's magnetic field is so strong that it would be lethal to any human from a distance of 1000 kilometers. If you could somehow bring a magnetar's magnetic field to Earth's surface, it would instantly rip the iron from your blood.</p>
+    
+    <h3>Formation and Properties</h3>
+    <p>Magnetars form from the collapse of massive stars with strong magnetic fields. The magnetic field becomes amplified during the collapse, reaching extraordinary strengths. They are relatively young neutron stars, typically only a few thousand years old. Magnetars rotate more slowly than typical pulsars, with periods of 2-10 seconds.</p>
+    
+    <h3>Starquakes and Flares</h3>
+    <p>Magnetars are known for sudden, violent outbursts called "starquakes" and "flares." These occur when the intense magnetic field causes the neutron star's crust to fracture and rearrange. A single magnetar flare can release more energy in a fraction of a second than our Sun will release in a year. The most powerful magnetar flare observed, from SGR 1806-20 in 2004, was detected across the solar system.</p>
+    
+    <h3>Scientific Significance</h3>
+    <p>Magnetars provide unique laboratories for studying matter and magnetic fields under the most extreme conditions imaginable. They challenge our understanding of nuclear and particle physics and may play a role in some of the universe's most energetic phenomena.</p>
+</section>
+
+<section id="supergiant" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/supergiant.png') }}" alt="Supergiant Image" class="detail-image">
+    </div>
+    <h2>Supergiants</h2>
+    <h3>Characteristics and Classification</h3>
+    <p>Supergiants are among the largest and most luminous stars known. They are classified into two main types: red supergiants and blue supergiants. Red supergiants have surface temperatures around 3,500-4,500 K and radii up to 1000 times that of the Sun. Blue supergiants are hotter (10,000-50,000 K) and more massive, with radii up to 30 times the Sun's radius.</p>
+    
+    <h3>Evolution and Fate</h3>
+    <p>Supergiants are evolved massive stars, typically in the late stages of their lives. They have exhausted hydrogen in their cores and are now fusing heavier elements (helium, carbon, oxygen, silicon, etc.) in successive shells. This process continues until iron is produced in the core. Once iron fusion begins, the star cannot sustain itself, and it collapses catastrophically, resulting in a supernova explosion.</p>
+    
+    <h3>Notable Examples</h3>
+    <p>Betelgeuse (a red supergiant) and Rigel (a blue supergiant) are among the brightest stars visible from Earth. Betelgeuse is particularly famous for being a likely candidate for the next naked-eye supernova in our galaxy. Other notable supergiants include Deneb, Antares, and Canopus.</p>
+    
+    <h3>Supernova Explosions</h3>
+    <p>When a supergiant explodes as a supernova, it can briefly outshine an entire galaxy of billions of stars. The explosion disperses heavy elements throughout space, enriching the interstellar medium and providing the raw materials for new stars and planets.</p>
+</section>
+
+<section id="brown-dwarf" class="detail-section" style="display: none;">
+    <div class="detail-image-container">
+        <img src="{{ url_for('static', filename='img/brown-dwarf.png') }}" alt="Brown Dwarf Image" class="detail-image">
+    </div>
+    <h2>Brown Dwarfs</h2>
+    <h3>The Missing Link</h3>
+    <p>Brown dwarfs are often called "failed stars" because they have insufficient mass to sustain hydrogen fusion in their cores. They occupy the gap between the smallest stars (red dwarfs) and the largest planets (like Jupiter). Brown dwarfs typically have masses between 13 and 80 Jupiter masses. Below 13 Jupiter masses, objects are considered planets; above 80 Jupiter masses, they become stars.</p>
+    
+    <h3>Deuterium Fusion</h3>
+    <p>Although brown dwarfs cannot fuse hydrogen, they can fuse deuterium (an isotope of hydrogen) if they are massive enough (above about 13 Jupiter masses). This deuterium fusion provides a small amount of heat, but it is not enough to sustain the object as a true star. Deuterium fusion only occurs early in a brown dwarf's life and quickly depletes the available deuterium.</p>
+    
+    <h3>Cooling and Evolution</h3>
+    <p>After exhausting their deuterium, brown dwarfs cool and fade over time. They emit primarily infrared radiation, making them difficult to detect. Brown dwarfs are classified by spectral type (L, T, and Y dwarfs), with cooler types being discovered more recently as infrared detection technology has improved.</p>
+    
+    <h3>Discovery and Significance</h3>
+    <p>The first confirmed brown dwarf, Teide 1, was discovered in 1995. Since then, thousands of brown dwarfs have been discovered, and they appear to be quite common in the galaxy. Brown dwarfs may outnumber stars by a significant factor, making them important for understanding stellar formation and the structure of the galaxy.</p>
+</section>
+
+<section class="content-section">
+    <h2>The Hertzsprung-Russell Diagram</h2>
+    <p>The Hertzsprung-Russell (H-R) diagram is one of the most important tools in astronomy. It plots stars by their luminosity (brightness) against their surface temperature. This diagram reveals the evolutionary tracks of stars and shows that most stars lie on a diagonal band called the main sequence. Other evolutionary stages (red giants, white dwarfs, supergiants) occupy distinct regions of the diagram, allowing astronomers to determine a star's age and evolutionary stage.</p>
+</section>
+
+<section class="content-section">
+    <h2>Stellar Lifecycle: From Birth to Death</h2>
+    <p><strong>Birth:</strong> Stars form from the gravitational collapse of molecular clouds. As the cloud collapses, it heats up until nuclear fusion begins in the core.</p>
+    <p><strong>Main Sequence:</strong> The star spends most of its life fusing hydrogen into helium, maintaining equilibrium between gravity and radiation pressure.</p>
+    <p><strong>Red Giant Phase:</strong> When hydrogen is exhausted, the core contracts and heats up, causing the outer layers to expand and cool.</p>
+    <p><strong>Helium Flash:</strong> In lower-mass stars, the core becomes hot enough to fuse helium, causing a sudden increase in luminosity.</p>
+    <p><strong>Asymptotic Giant Branch (AGB):</strong> The star becomes unstable, pulsating and shedding material into space.</p>
+    <p><strong>Planetary Nebula:</strong> The outer layers are ejected, forming a beautiful shell of glowing gas around the core.</p>
+    <p><strong>White Dwarf:</strong> The exposed core cools slowly over billions of years, eventually becoming a black dwarf.</p>
+    <p><strong>Massive Star Fate:</strong> Stars more massive than about 8 solar masses follow a different path, eventually exploding as supernovae and leaving behind neutron stars or black holes.</p>
+</section>
+
+<section class="content-section fun-fact">
+    <h2>Fun Facts About Stars</h2>
+    <p><strong>The Sun's Age:</strong> Our Sun is about 4.6 billion years old and is roughly halfway through its main sequence lifetime. In about 5 billion years, it will become a red giant and engulf Mercury, Venus, and possibly Earth.</p>
+    <p><strong>Neutron Star Density:</strong> A neutron star is so dense that if you could somehow stand on its surface (you couldn't), you would weigh about 200 billion tons.</p>
+    <p><strong>Pulsar Precision:</strong> Some millisecond pulsars are so precise that they rival atomic clocks. They can be used to detect gravitational waves and test fundamental physics.</p>
+    <p><strong>Magnetar Power:</strong> A single magnetar flare can release more energy in a fraction of a second than our Sun will release in its entire 10-billion-year lifetime.</p>
+</section>
+
+<script>
+function toggleOption(id) {
+    const sections = document.querySelectorAll('.detail-section');
+    sections.forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    const selected = document.getElementById(id);
+    if (selected) {
+        selected.style.display = 'block';
+        selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+</script>
+
+<style>
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr; /* عمود واحد على الهواتف */
+        gap: 15px;
+    }
+}
+
+.option-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(30, 144, 255, 0.2));
+    border: 2px solid var(--cosmic-purple);
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.option-card:hover {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(30, 144, 255, 0.4));
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+}
+
+.option-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(75, 0, 130, 0.5); 
+    backdrop-filter: blur(5px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(100%); 
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 5; 
+}
+
+.option-card:hover .option-card-image {
+    opacity: 1;
+    transform: translateY(0); 
+}
+
+.option-card-image img {
+    width: 100px; 
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--star-light);
+    box-shadow: 0 0 15px var(--nebula-pink);
+}
+
+.option-card h3, .option-card p {
+    position: relative;
+    z-index: 10; 
+}
+
+.option-card h3 {
+    color: var(--nebula-blue);
+    margin-bottom: 10px;
+}
+
+.detail-section {
+    background-color: var(--dark-blue);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border-left: 5px solid var(--nebula-pink);
+}
+
+.detail-section h2 {
+    color: var(--nebula-pink);
+    margin-bottom: 20px;
+}
+
+.detail-section h3 {
+    color: var(--nebula-blue);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+</style>
+
+{% endblock %}
